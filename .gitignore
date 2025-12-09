@@ -1,0 +1,11 @@
+# Build artifacts
+.pio/
+build/
+
+# Python/ESPHome cache
+__pycache__/
+*.pyc
+.esphome/
+
+# Misc
+.DS_Store

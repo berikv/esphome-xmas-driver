@@ -1,0 +1,9 @@
+{
+  "domain": "xmas_driver",
+  "name": "Xmas Driver",
+  "version": "0.1.0",
+  "documentation": "Local driver for ESPHome-powered Christmas lights.",
+  "dependencies": [],
+  "requirements": [],
+  "codeowners": []
+}
