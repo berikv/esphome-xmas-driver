@@ -9,7 +9,7 @@ namespace xmasdriver {
 
 class XmasDriver : public Component {
  public:
- void set_forward_pin(GPIOPin *pin) { forward_pin_ = pin; }
+  void set_forward_pin(GPIOPin *pin) { forward_pin_ = pin; }
   void set_reverse_pin(GPIOPin *pin) { reverse_pin_ = pin; }
   void set_forward_pin_number(uint8_t pin) { forward_pin_num_ = pin; }
   void set_reverse_pin_number(uint8_t pin) { reverse_pin_num_ = pin; }

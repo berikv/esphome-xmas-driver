@@ -1,13 +1,26 @@
 # ESPHome Xmas Driver
 
-External ESPHome component that drives a bidirectional LED/H-bridge string (e.g. L9110H) with paired PWM channels. It provides a smooth base brightness plus optional shimmer, spark, and loop effects tuned for slow-moving holiday lights.
+External ESPHome component for *bidirectional* LED strings driven through an H-bridge. It uses paired PWM channels with automatic deadband to keep forward/reverse phases separated, giving you smooth base brightness plus optional shimmer, spark, and loop effects tuned for slow-moving holiday lights.
 
 ## Features
 
-- Dual LEDC PWM outputs with automatic deadband to keep forward/reverse phases separated
+- Purpose-built for bidirectional strings via an H-bridge (forward/reverse legs)
+- Dual LEDC PWM outputs with automatic deadband to avoid shoot-through
 - Base brightness control with optional shimmer dimming and clustered spark bursts
 - Optional loop effect that crossfades the forward/reverse legs for a slow breathing pattern
 - Works with ESP32 targets that expose LEDC (tested on ESP32-C6)
+
+## Bidirectional wiring at a glance
+
+```ascii
+          ESP32                    H-Bridge                   LED String
+       ------------        -----------------------         ----------------
+       forward_pin  -----> | INA (A enable/input) | ---->  +/A lead
+       reverse_pin  -----> | INB (B enable/input) | ---->  -/B lead
+                 GND ----> | GND                  |
+```
+
+Forward/reverse pins drive the two sides of the bridge; the driver staggers PWM with a deadband so both halves are never high at the same instant.
 
 ## Quickstart
 
